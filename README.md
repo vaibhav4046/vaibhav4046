@@ -16,7 +16,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/2026-4×%20Hackathon%20Winner-ff6a1a?style=for-the-badge" alt="4x hackathon winner in 2026">
 <!-- auto:badge:start -->
-<img src="https://img.shields.io/badge/Upstream-40%20merged%20PRs-2ea44f?style=for-the-badge&logo=github" alt="40 merged upstream pull requests">
+<img src="https://img.shields.io/badge/Upstream-41%20merged%20PRs-2ea44f?style=for-the-badge&logo=github" alt="41 merged upstream pull requests">
 <!-- auto:badge:end -->
   <img src="https://img.shields.io/badge/SharedOS-Judges'%20Pick-111111?style=for-the-badge" alt="SharedOS Judges' Pick">
 </p>
@@ -28,7 +28,7 @@
 ## In one minute
 
 <!-- auto:summary:start -->
-- **I land work in codebases I did not write.** 40 merged pull requests in 9 upstream repositories, including argotorg/fe (1.7k★). 38 of the 40 add or change tests.
+- **I land work in codebases I did not write.** 41 merged pull requests in 10 upstream repositories, including argotorg/fe (1.7k★). 39 of the 41 add or change tests.
 <!-- auto:summary:end -->
 - **I ship to production URLs, not slides.** Every flagship below has a live deployment and public source.
 - **I build agent infrastructure:** markets, memory, retrieval with provenance, spending limits, evaluation and exactly-once side effects.
@@ -48,8 +48,9 @@
 | [**KeeperHub/keeperhub**](https://github.com/KeeperHub/keeperhub) — Automate on-chain events and actions reliably and securely. Build Wor… | 27 | [#2372](https://github.com/KeeperHub/keeperhub/pull/2372) release the idempotency key on a definite failure |
 | [**newoxanamerym/GoVex**](https://github.com/newoxanamerym/GoVex) — GoVex is an experimental, Go-first full-stack web UI framework powere… | 12 | [#196](https://github.com/newoxanamerym/GoVex/pull/196) Fix control semantics in the Hello and TaskBoard examples · [#192](https://github.com/newoxanamerym/GoVex/pull/192) Use the builder entrypoint in govex doctor · [#190](https://github.com/newoxanamerym/GoVex/pull/190) Preserve unacknowledged checkbox and radio changes |
 | [**KeeperHub/cli**](https://github.com/KeeperHub/cli) — KeeperHub CLI for workflow management, execution, and MCP server | 1 | [#95](https://github.com/KeeperHub/cli/pull/95) `execute status` requires chain-verified receipts |
+| [**emirhannavdar/AgentMemory**](https://github.com/emirhannavdar/AgentMemory) — Local-first Git Intelligence & persistent memory for coding agents. C… | — | [#82](https://github.com/emirhannavdar/AgentMemory/pull/82) fix: resolve Python relative imports in Git Architecture |
 
-In review upstream right now: 13 pull requests (emirhannavdar/AgentMemory, equinor/ert, OpenGovMail/raven, AssemblyAI/assemblyai-python-sdk, cohere-ai/north-mcp-python-sdk, ogx-ai/ogx, KeeperHub/cli, mohitsoni48/TurboLLM, canonical/identity-platform-login-ui, grafana/grafana-plugin-sdk-go, karakeep-app/karakeep, argotorg/fe).
+In review upstream right now: 12 pull requests (equinor/ert, OpenGovMail/raven, AssemblyAI/assemblyai-python-sdk, cohere-ai/north-mcp-python-sdk, ogx-ai/ogx, KeeperHub/cli, mohitsoni48/TurboLLM, canonical/identity-platform-login-ui, grafana/grafana-plugin-sdk-go, karakeep-app/karakeep, argotorg/fe).
 <!-- auto:oss:end -->
 
 Also filed: compiler diagnostics and language issues on [Fe](https://github.com/argotorg/fe/issues?q=author%3Avaibhav4046), plus reconciliation bugs on [KeeperHub](https://github.com/KeeperHub/keeperhub/issues?q=author%3Avaibhav4046). [All my pull requests →](https://github.com/pulls?q=is%3Apr+author%3Avaibhav4046+-user%3Avaibhav4046)
