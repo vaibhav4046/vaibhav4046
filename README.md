@@ -50,7 +50,7 @@
 | [**emirhannavdar/AgentMemory**](https://github.com/emirhannavdar/AgentMemory) — Local-first Git Intelligence & persistent memory for coding agents. C… | 1 | [#82](https://github.com/emirhannavdar/AgentMemory/pull/82) fix: resolve Python relative imports in Git Architecture |
 | [**KeeperHub/cli**](https://github.com/KeeperHub/cli) — KeeperHub CLI for workflow management, execution, and MCP server | 1 | [#95](https://github.com/KeeperHub/cli/pull/95) `execute status` requires chain-verified receipts |
 
-In review upstream right now: 13 pull requests (jpype-project/jpype, harleypig/mailctl, equinor/ert, OpenGovMail/raven, AssemblyAI/assemblyai-python-sdk, cohere-ai/north-mcp-python-sdk, ogx-ai/ogx, KeeperHub/cli, canonical/identity-platform-login-ui, grafana/grafana-plugin-sdk-go, karakeep-app/karakeep, argotorg/fe).
+In review upstream right now: 14 pull requests (jpype-project/jpype, harleypig/mailctl, equinor/ert, OpenGovMail/raven, AssemblyAI/assemblyai-python-sdk, cohere-ai/north-mcp-python-sdk, ogx-ai/ogx, KeeperHub/cli, canonical/identity-platform-login-ui, grafana/grafana-plugin-sdk-go, karakeep-app/karakeep, argotorg/fe).
 <!-- auto:oss:end -->
 
 Also filed: compiler diagnostics and language issues on [Fe](https://github.com/argotorg/fe/issues?q=author%3Avaibhav4046), plus reconciliation bugs on [KeeperHub](https://github.com/KeeperHub/keeperhub/issues?q=author%3Avaibhav4046). [All my pull requests →](https://github.com/pulls?q=is%3Apr+author%3Avaibhav4046+-user%3Avaibhav4046)
