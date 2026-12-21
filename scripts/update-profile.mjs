@@ -1,21 +1,23 @@
-// Rebuilds the auto-generated parts of README.md from live GitHub data.
+// Rebuilds the auto-generated parts of README.md, and the graphics in art/, from live GitHub data.
 // Hand-written sections are left alone; only text between
 // <!-- auto:NAME:start --> and <!-- auto:NAME:end --> markers is replaced.
 //
 // Usage: GITHUB_TOKEN=... node scripts/update-profile.mjs [--check]
-//   --check  print the result to stdout instead of writing README.md
+//   --check  print the README to stdout instead of writing any file
 // Opt a repo out of "Latest work" with the topic `profile-hide`.
-// Override a PR's title with scripts/pr-notes.json: { "<pr url>": "text" }.
+// Generated text follows Simplified Technical English (ASD-STE100) sentence rules.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { allArt, model, selfCheck as artCheck } from './art.mjs'
 
 const USER = process.env.PROFILE_USER || 'vaibhav4046'
 const TOKEN = process.env.GITHUB_TOKEN
 const README = new URL('../README.md', import.meta.url)
-const NOTES = new URL('./pr-notes.json', import.meta.url)
-const LATEST_COUNT = 8
-const TITLE_MAX = 90
+const ART = new URL('../art/', import.meta.url)
+const LATEST_COUNT = 5
+const PRS_PER_REPO = 5
+const REPOS_SHOWN = 5
 
 async function gh(path) {
   const res = await fetch(`https://api.github.com${path}`, {
@@ -39,11 +41,29 @@ async function searchAll(q) {
   return items
 }
 
+async function contributions() {
+  const query = `query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
+    totalContributions weeks{contributionDays{date contributionCount}}}}}}`
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ query, variables: { u: USER } }),
+  })
+  const body = await res.json()
+  if (!res.ok || body.errors) throw new Error(`GitHub GraphQL ${res.status}: ${JSON.stringify(body.errors || body)}`)
+  const calendar = body.data.user.contributionsCollection.contributionCalendar
+  return {
+    total: calendar.totalContributions,
+    weeks: calendar.weeks.map(({ contributionDays: days }) => ({
+      date: days[0].date,
+      total: days.reduce((sum, d) => sum + d.contributionCount, 0),
+      days: days.map((d) => d.contributionCount),
+    })),
+  }
+}
+
 const repoOf = (item) => item.repository_url.replace('https://api.github.com/repos/', '')
-const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
-const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
 const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n))
-const day = (iso) => iso.slice(0, 10)
 
 export function replaceBlock(text, name, body) {
   const start = `<!-- auto:${name}:start -->`
@@ -55,7 +75,6 @@ export function replaceBlock(text, name, body) {
 }
 
 async function upstream() {
-  const notes = existsSync(NOTES) ? JSON.parse(readFileSync(NOTES, 'utf8')) : {}
   const external = (q) => searchAll(q).then((xs) => xs.filter((x) => !repoOf(x).startsWith(`${USER}/`)))
   const [merged, open] = await Promise.all([
     external(`is:pr author:${USER} is:merged -user:${USER}`),
@@ -71,7 +90,7 @@ async function upstream() {
   const repos = await Promise.all(
     [...byRepo.keys()].map(async (name) => {
       const r = await gh(`/repos/${name}`)
-      return { name, stars: r.stargazers_count, description: r.description || '', prs: byRepo.get(name) }
+      return { name, stars: r.stargazers_count, prs: byRepo.get(name) }
     }),
   )
   repos.sort((a, b) => b.stars - a.stars || b.prs.length - a.prs.length)
@@ -86,27 +105,27 @@ async function upstream() {
   )
 
   const rows = repos.map((r) => {
-    const prs = r.prs
+    const more = r.prs.length - PRS_PER_REPO
+    const all = `https://github.com/${r.name}/pulls?q=is%3Apr+is%3Amerged+author%3A${USER}`
+    const links = r.prs
       .sort((a, b) => b.closed_at.localeCompare(a.closed_at))
-      .map((pr) => `[#${pr.number}](${pr.html_url}) ${esc(clip(notes[pr.html_url] || pr.title, TITLE_MAX))}`)
-      .join(' · ')
-    const desc = r.description ? ` — ${esc(clip(r.description, 70))}` : ''
-    return `| [**${r.name}**](https://github.com/${r.name})${desc} | ${r.stars ? stars(r.stars) : '—'} | ${prs} |`
+      .slice(0, PRS_PER_REPO)
+      .map((pr) => `[#${pr.number}](${pr.html_url})`)
+      .join(' ') + (more > 0 ? ` and [${more} more](${all})` : '')
+    return `| [**${r.name}**](https://github.com/${r.name}) | ${stars(r.stars)} | ${r.prs.length} | ${links} |`
   })
 
-  const table = [
-    '| Project | ★ | Merged work |',
-    '| --- | --- | --- |',
-    ...rows,
-  ].join('\n')
-  const tail = open.length
-    ? `\n\nIn review upstream right now: ${open.length} pull request${open.length === 1 ? '' : 's'} (${[...new Set(open.map(repoOf))].join(', ')}).`
+  const table = (body) => ['| Project | Stars | Merged | Pull requests |', '| --- | ---: | ---: | --- |', ...body].join('\n')
+  const rest = rows.slice(REPOS_SHOWN)
+  const more = rest.length
+    ? `\n\n<details>\n<summary>Show ${rest.length} more projects</summary>\n\n${table(rest)}\n\n</details>`
     : ''
   return {
     count: merged.length,
     repoCount: repos.length,
     withTests,
-    table: table + tail,
+    list: table(rows.slice(0, REPOS_SHOWN)) + more,
+    open: open.length,
     topStars: repos[0]?.stars ?? 0,
     topName: repos[0]?.name ?? '',
   }
@@ -115,34 +134,28 @@ async function upstream() {
 async function latest() {
   const repos = await gh(`/users/${USER}/repos?type=owner&sort=created&direction=desc&per_page=100`)
   const picked = repos
-    .filter((r) => !r.fork && !r.archived && !r.private && r.name !== USER && r.description)
+    .filter((r) => !r.fork && !r.archived && !r.private && r.name !== USER && r.description && r.name.length > 2)
     .filter((r) => !(r.topics || []).includes('profile-hide'))
     .slice(0, LATEST_COUNT)
   const rows = picked.map((r) => {
-    const links = [r.homepage ? `[Live](${r.homepage.startsWith('http') ? r.homepage : `https://${r.homepage}`})` : null, `[Source](${r.html_url})`]
-      .filter(Boolean)
-      .join(' · ')
-    return `| **${esc(r.name)}** | ${esc(clip(r.description, 140))} | ${day(r.created_at)} | ${links} |`
+    const url = r.homepage ? (r.homepage.startsWith('http') ? r.homepage : `https://${r.homepage}`) : r.html_url
+    return `| [**${r.name}**](${url}) | ${r.language || 'Not set'} | ${r.created_at.slice(0, 10)} | [Code](${r.html_url}) |`
   })
-  return ['| Project | What it is | Started | Links |', '| --- | --- | --- | --- |', ...rows].join('\n')
+  return ['| Project | Language | Start date | Source |', '| --- | --- | --- | --- |', ...rows].join('\n')
 }
 
 export async function build(readme) {
-  const [oss, recent] = await Promise.all([upstream(), latest()])
+  const [oss, recent, calendar] = await Promise.all([upstream(), latest(), contributions()])
   let out = readme
   out = replaceBlock(
     out,
-    'badge',
-    `<img src="https://img.shields.io/badge/Upstream-${oss.count}%20merged%20PRs-2ea44f?style=for-the-badge&logo=github" alt="${oss.count} merged upstream pull requests">`,
-  )
-  out = replaceBlock(
-    out,
     'summary',
-    `- **I land work in codebases I did not write.** ${oss.count} merged pull requests in ${oss.repoCount} upstream repositories, including ${oss.topName} (${stars(oss.topStars)}★). ${oss.withTests} of the ${oss.count} add or change tests.`,
+    `**Other maintainers merged ${oss.count} of my pull requests into ${oss.repoCount} projects.** ${oss.withTests} of the ${oss.count} add or change tests. ${oss.open} more pull requests are open for review.`,
   )
-  out = replaceBlock(out, 'oss', oss.table)
-  out = replaceBlock(out, 'latest', `${recent}\n\n<sub>This table and the open-source table update themselves from GitHub every 6 hours.</sub>`)
-  return out
+  out = replaceBlock(out, 'oss', oss.list)
+  out = replaceBlock(out, 'latest', recent)
+  out = replaceBlock(out, 'model', `\`\`\`stl\n${model(calendar.weeks)}\n\`\`\``)
+  return { readme: out, art: allArt({ ...calendar, merged: oss.count, repos: oss.repoCount, open: oss.open }) }
 }
 
 function selfCheck() {
@@ -156,11 +169,13 @@ function selfCheck() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   selfCheck()
+  artCheck()
   const before = readFileSync(README, 'utf8')
-  const after = await build(before)
-  if (process.argv.includes('--check')) process.stdout.write(after)
-  else if (after !== before) {
-    writeFileSync(README, after)
-    console.log('README.md updated')
-  } else console.log('README.md already current')
+  const { readme, art } = await build(before)
+  if (process.argv.includes('--check')) process.stdout.write(readme)
+  else {
+    writeFileSync(README, readme)
+    for (const [name, svg] of Object.entries(art)) writeFileSync(new URL(name, ART), svg)
+    console.log(readme === before ? 'README.md already current' : 'README.md updated')
+  }
 }
