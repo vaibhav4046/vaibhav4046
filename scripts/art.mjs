@@ -1,6 +1,7 @@
 // Draws the profile graphics (SVG) and the 3D model (STL) from GitHub data.
 // Pure functions of their input, so unchanged data produces unchanged files.
 import { readFileSync } from 'node:fs'
+import { H, GLASS, houseShape } from './house-shape.mjs'
 
 // Glyph outlines (Rubik and JetBrains Mono, both SIL OFL). An SVG shown through
 // <img> cannot load web fonts, so all text is drawn as shapes.
@@ -59,63 +60,55 @@ ${body}
 }
 
 
-/* ---------- neural network, drawn in ink across the sky of the header ---------- */
-function neural(w, h, gap) {
-  const nodes = []
-  for (let row = 0; row * gap * 0.86 < h * 0.9; row++) {
-    for (let col = 0; col * gap < w + gap; col++) {
-      const k = row * 97 + col
-      nodes.push([r1(col * gap + (row % 2) * gap * 0.5 + (hash(k, 7) - 0.5) * gap * 0.7), r1(row * gap * 0.86 + (hash(k, 8) - 0.5) * gap * 0.6 + 14)])
-    }
-  }
-  const edges = []
-  nodes.forEach(([x, y], i) => {
-    nodes.forEach(([u, v], j) => {
-      if (j > i && Math.hypot(u - x, v - y) < gap * 1.45 && hash(i, j) < 0.55) edges.push([i, j])
-    })
-  })
-  const line = ([i, j]) => `M${nodes[i].join(' ')}L${nodes[j].join(' ')}`
-  const pulses = edges.filter((_, n) => hash(n, 3) < 0.13).map((e, n) =>
-    `<path class="signal" d="${line(e)}" pathLength="100" style="animation-duration:${r1(2.4 + hash(n, 4) * 3)}s;animation-delay:-${r1(hash(n, 5) * 5)}s"/>`).join('')
-  const dots = nodes.map((p, i) => {
-    const fire = hash(i, 6) < 0.16 ? `<circle class="fire" cx="${p[0]}" cy="${p[1]}" r="12" fill="none" stroke="#000" style="animation-delay:-${r1(hash(i, 9) * 4)}s"/>` : ''
-    return `${fire}<circle cx="${p[0]}" cy="${p[1]}" r="${r1(1.4 + hash(i, 2) * 2.8)}" fill="#0b0b0b"/>`
-  }).join('')
-  return `<path d="${edges.map(line).join('')}" stroke="#0b0b0b" stroke-opacity=".34" stroke-width="1" fill="none"/><g class="move" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round">${pulses}</g>${dots}`
-}
-
-/* ---------- the GitHub profile picture, its edges washed into the paper ---------- */
-function avatar(cx, cy, size) {
-  const data = readFileSync(new URL('../art/scene/avatar.png', import.meta.url)).toString('base64')
-  return `<image x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" style="mix-blend-mode:multiply" href="data:image/png;base64,${data}"/>`
-}
-
-/* ---------- header: ink architecture with a live network in its sky ---------- */
+/* ---------- header: the portfolio's house, a neural network with the projects in its windows ---------- */
 export function hero(narrow) {
-  const [w, h] = narrow ? [900, 1150] : [1600, 750]
-  const read = (file) => readFileSync(new URL(`../art/scene/${file}.jpg`, import.meta.url)).toString('base64')
-  const size = narrow ? 'narrow' : 'wide'
-  return doc(w, h, 'Vaibhav Lalwani, AI systems engineer. Ink drawing of tall gothic windows with a neural network in the sky.', ({ text }) => {
-    const [cx, big] = narrow ? [w / 2, 96] : [318, 86]
-    const y = narrow ? h - 210 : 318
-    const ink = narrow ? PAPER : WHITE // on a phone the name sits on the black ground
-    const name = [
-      text('VAIBHAV', cx, y, big, { anchor: 'middle', track: 140, fill: ink }),
-      text('LALWANI', cx, y + big * 1.12, big, { anchor: 'middle', track: 140, fill: ink }),
-      `<path d="M${cx - 225} ${y + big * 1.5}h450" stroke="${ink}" stroke-width="2"/>`,
-      text('AI SYSTEMS ENGINEER', cx, y + big * 1.5 + 46, narrow ? 27 : 22, { anchor: 'middle', fill: ink, track: 320 }),
-    ]
+  const [w, h] = narrow ? [900, 1340] : [1600, 800];
+  const shape = houseShape();
+  // ponytail: the window list is a copy of the portfolio's data/projects.json; fetch it here if the two drift.
+  const projects = JSON.parse(readFileSync(new URL('../art/house/projects.json', import.meta.url), 'utf8')).slice(0, shape.slots.length)
+  const data = (file) => `data:image/${file.endsWith('.svg') ? 'svg+xml' : 'png'};base64,${readFileSync(new URL(file, import.meta.url)).toString('base64')}`
+  const scale = narrow ? 0.87 : 0.86
+  const [ox, oy] = narrow ? [15, 20] : [728, h - H * scale - 6]
+  return doc(w, h, 'Vaibhav Lalwani, AI engineer. A house drawn as a neural network, with the icons of the projects in its stained-glass windows.', ({ text }) => {
+    const path = (pts) => 'M' + pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L')
+    const panes = shape.panes.map((p, i) => `<path class="glass" d="${path(p.pts)}Z" fill="${p.colour}" fill-opacity="${p.alpha}"/>`).join('')
+    const lines = shape.strokes.map((s, i) => `<path class="draw" pathLength="100" d="${path(s.pts)}" stroke-width="${r1(s.weight * 1.4)}" style="animation-delay:${r1(0.7 + hash(i, 8) * 0.5)}s"/>`).join('')
+    const nodes = shape.strokes.flatMap((s) => s.pts).map(([x, y], i) => `<circle class="neuron" cx="${r1(x)}" cy="${r1(y)}" r="3" style="--x:${r1(hash(i, 1) * 1000 - x)}px;--y:${r1(hash(i, 2) * 720 - y)}px;animation-delay:${r1(hash(i, 3) * 0.4)}s"/>`).join('')
+    const signals = shape.strokes.filter((_, i) => i % 2 === 0).map((s, i) =>
+      `<path class="signal" d="${path(s.pts)}" pathLength="100" stroke="${GLASS[i % GLASS.length]}" style="animation-duration:${r1(3 + hash(i, 4) * 4)}s;animation-delay:-${r1(hash(i, 5) * 6)}s"/>`).join('')
+    const icons = projects.map((p, i) => {
+      const { x, y, r } = shape.slots[i]
+      const colour = GLASS[p.name.length % GLASS.length]
+      const face = `<clipPath id="c${i}"><circle cx="${x}" cy="${y}" r="${r - 3}"/></clipPath><circle cx="${x}" cy="${y}" r="${r - 2}" fill="#fff"/><image x="${x - r + 3}" y="${y - r + 3}" width="${2 * r - 6}" height="${2 * r - 6}" clip-path="url(#c${i})" href="${data('../art/house/' + p.icon)}"/>`
+      return `<g class="rise" style="animation-delay:${r1(1.6 + (i / projects.length) * 0.9)}s"><g class="bob" style="animation-delay:-${r1(i * 0.37)}s">${face}<circle cx="${x}" cy="${y}" r="${r - 1}" fill="none" stroke="${colour}" stroke-width="3"/></g></g>`
+    }).join('')
+    const [x, top, anchor] = narrow ? [w / 2, 720, 'middle'] : [92, 112, 'start']
+    const say = (str, y, size, opts = {}) => text(str, x, top + y, size, { anchor, ...opts })
+    const bold = (str, y, size, opts) => `<g stroke="#0b0b0b" stroke-width="30">${say(str, y, size, opts)}</g>`
+    const face = narrow ? [w / 2 - 70, top - 40] : [x, top - 40]
+    const shift = 140
+    const copy = [
+      `<clipPath id="me"><circle cx="${face[0] + 70}" cy="${face[1] + 70}" r="68"/></clipPath><image x="${face[0]}" y="${face[1]}" width="140" height="140" clip-path="url(#me)" href="${data('../art/scene/avatar.png')}"/><circle cx="${face[0] + 70}" cy="${face[1] + 70}" r="70" fill="none" stroke="#7c3aed" stroke-width="4"/>`,
+      bold('VAIBHAV LALWANI', shift + 30, 46, { track: 90 }),
+      say('AI engineer for LLM applications, agents and retrieval', shift + 76, 24, { fill: '#1f4fd8' }),
+      bold('I vibe code apps.', shift + 165, 56),
+      bold('Then I debug them', shift + 232, 56),
+      bold('for production.', shift + 299, 56),
+      say('I can start a full-time job in the UK in February 2027.', shift + 372, 24),
+      say('I need an employer who gives visa sponsorship.', shift + 408, 24),
+    ].join('')
     return {
-      style: `.signal{stroke-dasharray:18 200;animation:signal linear infinite}@keyframes signal{from{stroke-dashoffset:18}to{stroke-dashoffset:-100}}
-.fire{opacity:0;animation:fire 4s ease-in-out infinite}@keyframes fire{50%{opacity:.8}}
-.name{animation:name 2.4s cubic-bezier(.2,.7,.2,1) backwards}@keyframes name{from{opacity:0;transform:translateY(14px)}}`,
-      defs: `<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><image width="${w}" height="${h}" href="data:image/jpeg;base64,${read(`${size}-sky`)}"/></mask>`,
-      body: `<radialGradient id="clear"><stop offset=".45" stop-color="${PAPER}" stop-opacity=".94"/><stop offset="1" stop-color="${PAPER}" stop-opacity="0"/></radialGradient><image width="${w}" height="${h}" href="data:image/jpeg;base64,${read(size)}"/>
-<g mask="url(#sky)">${neural(w, h, narrow ? 86 : 96)}</g>
-${narrow ? '' : '<g mask="url(#sky)"><ellipse cx="318" cy="300" rx="330" ry="250" fill="url(#clear)"/></g>'}
-${avatar(narrow ? 450 : 318, narrow ? 200 : 142, narrow ? 340 : 250)}
-<filter id="brush" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-<g class="name"><g filter="url(#brush)" stroke="${ink}" stroke-width="24">${name.slice(0, 2).join('')}</g>${name.slice(2).join('')}</g>`,
+      style: `.signal{stroke-dasharray:14 120;animation:signal linear infinite}@keyframes signal{from{stroke-dashoffset:14}to{stroke-dashoffset:-120}}
+.glass{animation:glass 7s ease-in-out infinite}@keyframes glass{50%{opacity:.6}}
+.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.neuron{animation:neuron 1.3s cubic-bezier(.16,1,.3,1) backwards}@keyframes neuron{from{transform:translate(var(--x),var(--y))}}
+.draw{stroke-dasharray:100 100;animation:draw 1.1s ease-out backwards}@keyframes draw{from{stroke-dashoffset:100;opacity:0}}
+.glass{animation:lit .8s 1.5s backwards,glass 7s 2.3s ease-in-out infinite}@keyframes lit{from{opacity:0}}
+.rise{animation:rise .5s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(46px)}}
+.move{animation:lit .6s 2.4s backwards}`,
+      body: `<g><g transform="translate(${r1(ox)} ${r1(oy)}) scale(${scale})">${panes}
+<g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">${lines}</g><g fill="#111">${nodes}</g>
+<g class="move" fill="none" stroke-width="5" stroke-linecap="round">${signals}</g>${icons}</g></g>${copy}`,
     }
   })
 }

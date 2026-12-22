@@ -1,11 +1,11 @@
 <a href="https://vaibhavlalwani.vercel.app">
 <picture>
   <source media="(max-width: 600px)" srcset="art/hero-narrow.svg">
-  <img src="art/hero.svg" width="100%" alt="Vaibhav Lalwani, AI systems engineer">
+  <img src="art/hero.svg" width="100%" alt="Vaibhav Lalwani, AI engineer. A house drawn as a neural network that holds the icons of the projects.">
 </picture>
 </a>
 
-I build AI agents that you can check: each answer shows its source, and each action occurs only one time. I study for an MSc in Advanced Data Science and Artificial Intelligence at the University of Liverpool. I want a job as an **AI Engineer**, a **Forward Deployed Engineer**, or an **Applied AI Engineer**.
+**I vibe code apps. Then I debug them for production.** I experiment with large language models. I finish an MSc in Advanced Data Science and Artificial Intelligence at the University of Liverpool in January 2027. I can start a full-time job in the UK in February 2027, and I need an employer who gives visa sponsorship. I want a job as an **AI Engineer**, a **Forward Deployed Engineer**, or a **Deployment Strategist**.
 
 [Portfolio](https://vaibhavlalwani.vercel.app) · [LinkedIn](https://www.linkedin.com/in/vaibhav-lalwani/) · [Email](mailto:vaibhavlalwani26969@gmail.com)
 

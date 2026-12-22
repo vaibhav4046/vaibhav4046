@@ -1,0 +1,162 @@
+[
+ {
+  "name": "Yuzu",
+  "icon": "yuzu.svg"
+ },
+ {
+  "name": "Blue Moon",
+  "icon": "blue-moon.svg"
+ },
+ {
+  "name": "Koda",
+  "icon": "koda.png"
+ },
+ {
+  "name": "sounds-right",
+  "icon": "sounds-right.png"
+ },
+ {
+  "name": "Stay",
+  "icon": "stay.svg"
+ },
+ {
+  "name": "Avanti",
+  "icon": "avanti.svg"
+ },
+ {
+  "name": "Last Light",
+  "icon": "last-light.svg"
+ },
+ {
+  "name": "STILL",
+  "icon": "still.png"
+ },
+ {
+  "name": "Leverage",
+  "icon": "leverage.svg"
+ },
+ {
+  "name": "Cherry",
+  "icon": "cherry.svg"
+ },
+ {
+  "name": "Atkin",
+  "icon": "atkin.png"
+ },
+ {
+  "name": "XACT",
+  "icon": "xact.png"
+ },
+ {
+  "name": "Lacuna",
+  "icon": "lacuna.svg"
+ },
+ {
+  "name": "QueueProof",
+  "icon": "queueproof.svg"
+ },
+ {
+  "name": "skillister",
+  "icon": "skillister.svg"
+ },
+ {
+  "name": "FinalTab",
+  "icon": "finaltab.png"
+ },
+ {
+  "name": "BhashaFix",
+  "icon": "bhashafix.png"
+ },
+ {
+  "name": "Firebreak",
+  "icon": "firebreak.svg"
+ },
+ {
+  "name": "Veritas",
+  "icon": "veritas.svg"
+ },
+ {
+  "name": "HydraSentry",
+  "icon": "hydrasentry.svg"
+ },
+ {
+  "name": "Kodro",
+  "icon": "kodro.svg"
+ },
+ {
+  "name": "Own Wiki",
+  "icon": "own-wiki.png"
+ },
+ {
+  "name": "DRIP",
+  "icon": "drip.png"
+ },
+ {
+  "name": "Continuity",
+  "icon": "continuity.svg"
+ },
+ {
+  "name": "Keystone",
+  "icon": "keystone.png"
+ },
+ {
+  "name": "PitchCraft",
+  "icon": "pitchcraft.png"
+ },
+ {
+  "name": "RecallOps Cortex",
+  "icon": "recallops-cortex.svg"
+ },
+ {
+  "name": "CIVICTAS",
+  "icon": "civictas.png"
+ },
+ {
+  "name": "Praxon",
+  "icon": "praxon.png"
+ },
+ {
+  "name": "Satonic",
+  "icon": "satonic.png"
+ },
+ {
+  "name": "RecallOS",
+  "icon": "recallos.png"
+ },
+ {
+  "name": "ReleaseRail",
+  "icon": "releaserail.png"
+ },
+ {
+  "name": "GLASSBOX",
+  "icon": "glassbox.svg"
+ },
+ {
+  "name": "Qyntra",
+  "icon": "qyntra.png"
+ },
+ {
+  "name": "DelOS",
+  "icon": "delos.png"
+ },
+ {
+  "name": "Cogniloop",
+  "icon": "cogniloop.png"
+ },
+ {
+  "name": "MedReviewAI",
+  "icon": "medreviewai.png"
+ },
+ {
+  "name": "ScholarAI",
+  "icon": "scholarai.png"
+ },
+ {
+  "name": "MCP Marketplace",
+  "icon": "mcp-marketplace.png"
+ },
+ {
+  "name": "The Film Theory Vault",
+  "icon": "the-film-theory-vault.svg"
+ }
+]
