@@ -6,14 +6,15 @@ import { logoTile } from './art.mjs'
 const DIR = new URL('../art/auto/', import.meta.url)
 const COUNT = 6
 const MAX_ICON = 300_000
-const NOT_A_PRODUCT = /(^|\.)(youtube\.com|youtu\.be|github\.com)$/
+const NOT_A_PRODUCT = /(^|\.)(youtube\.com|youtu\.be)$/
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export function siteOf(homepage) {
   try {
     const url = new URL(/^https?:/i.test(homepage) ? homepage : `https://${homepage}`)
-    return url.protocol === 'https:' && !NOT_A_PRODUCT.test(url.hostname) ? url : null
+    const page = url.hostname === 'github.com' && !url.pathname.includes('/releases') // a code page is not a product; a download page is
+    return url.protocol === 'https:' && !NOT_A_PRODUCT.test(url.hostname) && !page ? url : null
   } catch {
     return null
   }
@@ -30,7 +31,7 @@ export function summary(name, description) {
 /** Repos already shown by hand elsewhere in the README. */
 export const featured = (readme) => {
   const hand = readme.replace(/<!-- auto:(\w+):start -->[\s\S]*?<!-- auto:\1:end -->/g, '')
-  return new Set([...hand.matchAll(/art\/logos\/([\w.-]+)\.png/g)].map((m) => m[1].toLowerCase()))
+  return new Set([...hand.matchAll(/art\/logos\/([\w-]+)\.svg/g)].map((m) => m[1].toLowerCase()))
 }
 
 const get = (url) => fetch(url, { signal: AbortSignal.timeout(8000), redirect: 'follow' })
@@ -44,7 +45,7 @@ async function siteIcon(site) {
       rel: tag.match(/\brel\s*=\s*["']([^"']*)["']/i)?.[1] ?? '',
       href: tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '',
     })).filter((l) => /icon/i.test(l.rel) && l.href)
-    const rank = (l) => (/apple-touch/i.test(l.rel) ? 0 : /\.svg|svg\+xml/i.test(l.href) ? 1 : 2)
+    const rank = (l) => (/\.svg|svg\+xml/i.test(l.href) ? 0 : /apple-touch/i.test(l.rel) ? 1 : 2) // vector first
     for (const { href } of [...links.sort((a, b) => rank(a) - rank(b)), { href: '/favicon.ico' }]) {
       const url = new URL(href.replace(/&amp;/g, '&'), page.url)
       if (!['https:', 'data:'].includes(url.protocol)) continue
@@ -65,7 +66,7 @@ async function logo(name, site) {
   let old = ''
   try { old = readFileSync(file, 'utf8') } catch { /* first time */ }
   if (old.includes('<image')) return // a real icon is already saved
-  const svg = logoTile(name, await siteIcon(site))
+  const svg = logoTile(name, site.hostname === 'github.com' ? null : await siteIcon(site)) // never borrow GitHub's own icon
   if (svg !== old) writeFileSync(file, svg)
 }
 
@@ -79,6 +80,14 @@ export async function newProjects(repos, readme, user, { save = true } = {}) {
   if (save) {
     mkdirSync(DIR, { recursive: true })
     await Promise.all(picked.map((r) => logo(r.name, siteOf(r.homepage))))
+    // two sites can ship the same icon; only the first keeps it, the rest get a drawn one
+    const seen = new Set()
+    for (const { name } of picked) {
+      const file = new URL(`${name}.svg`, DIR)
+      const icon = readFileSync(file, 'utf8').match(/<image[^>]*href="([^"]+)"/)?.[1]
+      if (seen.has(icon)) writeFileSync(file, logoTile(name, null))
+      if (icon) seen.add(icon)
+    }
   }
   const rows = picked.map((r) => `<tr><td width="72" align="center"><a href="${esc(siteOf(r.homepage))}"><img src="art/auto/${r.name}.svg" width="48" alt="${r.name}"></a></td><td><a href="${esc(siteOf(r.homepage))}"><b>${r.name}</b></a> · ${esc(r.language || 'Code')} · ${r.created_at.slice(0, 10)}<br>${esc(summary(r.name, r.description))} <a href="${r.html_url}">Code</a></td></tr>`)
   return `<table width="100%">\n${rows.join('\n')}\n</table>`
@@ -86,8 +95,8 @@ export async function newProjects(repos, readme, user, { save = true } = {}) {
 
 export function selfCheck() {
   const ok = (value, what) => { if (!value) throw new Error(`projects self-check: ${what}`) }
-  ok(siteOf('a.vercel.app') && !siteOf('https://youtu.be/x') && !siteOf('http://a.dev'), 'site filter')
+  ok(siteOf('a.vercel.app') && siteOf('https://github.com/a/b/releases/latest') && !siteOf('https://github.com/a/b') && !siteOf('https://youtu.be/x') && !siteOf('http://a.dev'), 'site filter')
   ok(summary('koda', 'KODA: an agent. It reads.') === 'An agent.', 'summary')
-  ok(featured('<img src="art/logos/yuzu.png">').has('yuzu'), 'featured')
+  ok(featured('<img src="art/logos/yuzu.svg">').has('yuzu'), 'featured')
   ok(logoTile('takt', null).includes('<path') && logoTile('takt', 'data:image/png;base64,AA==').includes('<image'), 'logo tile')
 }

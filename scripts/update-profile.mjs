@@ -113,7 +113,7 @@ async function upstream() {
       .slice(0, PRS_PER_REPO)
       .map((pr) => `[#${pr.number}](${pr.html_url})`)
       .join(' ') + (more > 0 ? ` and [${more} more](${all})` : '')
-    return `| [**${r.name}**](https://github.com/${r.name}) | ${stars(r.stars)} | ${r.prs.length} | ${links} |`
+    return `| <img src="https://github.com/${r.name.split('/')[0]}.png?size=48" width="20" alt=""> [**${r.name}**](https://github.com/${r.name}) | ${stars(r.stars)} | ${r.prs.length} | ${links} |`
   })
 
   const table = (body) => ['| Project | Stars | Merged | Pull requests |', '| --- | ---: | ---: | --- |', ...body].join('\n')

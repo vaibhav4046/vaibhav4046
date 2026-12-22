@@ -14,11 +14,11 @@ I build AI agents that you can check: each answer shows its source, and each act
 ## Five hackathon wins
 
 <table width="100%">
-<tr><td width="72" align="center"><a href="https://yuzu-market.vercel.app"><img src="art/logos/yuzu.png" width="48" alt="Yuzu"></a></td><td><a href="https://yuzu-market.vercel.app"><b>Yuzu</b></a> · Judges' Pick, SharedOS Hackathon<br>AI agents hire other agents. Each job ends with a signed receipt. <a href="https://github.com/vaibhav4046/yuzu">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://useleverage.vercel.app"><img src="art/logos/leverage.png" width="48" alt="Leverage"></a></td><td><a href="https://useleverage.vercel.app"><b>Leverage</b></a> · Winner, RocketRide × SCU Buildathon<br>Local models do small coding tasks. A task is complete only when its tests pass. <a href="https://github.com/vaibhav4046/leverage">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://queueproof.vercel.app"><img src="art/logos/queueproof.png" width="48" alt="QueueProof"></a></td><td><a href="https://queueproof.vercel.app"><b>QueueProof</b></a> · Winner, HydraDB × Connectors Hackathon<br>Each claim in an answer shows its source. Weak evidence gives no answer. <a href="https://github.com/vaibhav4046/queueproof">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://hydrasentry.vercel.app"><img src="art/logos/hydrasentry.png" width="48" alt="HydraSentry"></a></td><td><a href="https://hydrasentry.vercel.app"><b>HydraSentry</b></a> · Winner, HydraDB Build Blitz<br>It finds bad data in agent memory and stops the unsafe tool call. <a href="https://github.com/vaibhav4046/hydrasentry">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://stay-two-swart.vercel.app/app/today"><img src="art/logos/stay.png" width="48" alt="Stay"></a></td><td><a href="https://stay-two-swart.vercel.app/app/today"><b>Stay</b></a> · Winner, AssemblyAI Hack into Speech<br>A voice companion for adults with ADHD. It gives one small first step. <a href="https://github.com/vaibhav4046/stay">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://yuzu-market.vercel.app"><img src="art/logos/yuzu.svg" width="48" alt="Yuzu"></a></td><td><a href="https://yuzu-market.vercel.app"><b>Yuzu</b></a> · Judges' Pick, SharedOS Hackathon<br>AI agents hire other agents. Each job ends with a signed receipt. <a href="https://github.com/vaibhav4046/yuzu">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://useleverage.vercel.app"><img src="art/logos/leverage.svg" width="48" alt="Leverage"></a></td><td><a href="https://useleverage.vercel.app"><b>Leverage</b></a> · Winner, RocketRide × SCU Buildathon<br>Local models do small coding tasks. A task is complete only when its tests pass. <a href="https://github.com/vaibhav4046/leverage">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://queueproof.vercel.app"><img src="art/logos/queueproof.svg" width="48" alt="QueueProof"></a></td><td><a href="https://queueproof.vercel.app"><b>QueueProof</b></a> · Winner, HydraDB × Connectors Hackathon<br>Each claim in an answer shows its source. Weak evidence gives no answer. <a href="https://github.com/vaibhav4046/queueproof">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://hydrasentry.vercel.app"><img src="art/logos/hydrasentry.svg" width="48" alt="HydraSentry"></a></td><td><a href="https://hydrasentry.vercel.app"><b>HydraSentry</b></a> · Winner, HydraDB Build Blitz<br>It finds bad data in agent memory and stops the unsafe tool call. <a href="https://github.com/vaibhav4046/hydrasentry">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://stay-two-swart.vercel.app/app/today"><img src="art/logos/stay.svg" width="48" alt="Stay"></a></td><td><a href="https://stay-two-swart.vercel.app/app/today"><b>Stay</b></a> · Winner, AssemblyAI Hack into Speech<br>A voice companion for adults with ADHD. It gives one small first step. <a href="https://github.com/vaibhav4046/stay">Code</a></td></tr>
 </table>
 
 Also: Winner (one of ten), Hack into HydraDB Docs. Top 10, HydraDB Security Hackathon. Finalist, WikiThon.
@@ -28,12 +28,12 @@ Also: Winner (one of ten), Hack into HydraDB Docs. Top 10, HydraDB Security Hack
 ## More live projects
 
 <table width="100%">
-<tr><td width="72" align="center"><a href="https://hardstop-omega.vercel.app"><img src="art/logos/hardstop.png" width="48" alt="HARDSTOP"></a></td><td><a href="https://hardstop-omega.vercel.app"><b>HARDSTOP</b></a><br>It sets spending limits for AI agents. <a href="https://github.com/vaibhav4046/hardstop">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://lacuna-five.vercel.app/explore"><img src="art/logos/lacuna.png" width="48" alt="Lacuna"></a></td><td><a href="https://lacuna-five.vercel.app/explore"><b>Lacuna</b></a><br>Agent memory in which each answer shows the source sentence. <a href="https://github.com/vaibhav4046/lacuna">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://reqkeeper.vercel.app"><img src="art/logos/reqkeeper.png" width="48" alt="ReqKeeper"></a></td><td><a href="https://reqkeeper.vercel.app"><b>ReqKeeper</b></a><br>It pays each invoice only one time. <a href="https://github.com/vaibhav4046/reqkeeper">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://viva-five-murex.vercel.app"><img src="art/logos/viva.png" width="48" alt="VIVA"></a></td><td><a href="https://viva-five-murex.vercel.app"><b>VIVA</b></a><br>You learn by voice from your own source material. <a href="https://github.com/vaibhav4046/viva">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://vaibhav4046.github.io/kodro/"><img src="art/logos/kodro.png" width="48" alt="Kodro"></a></td><td><a href="https://vaibhav4046.github.io/kodro/"><b>Kodro</b></a><br>Pupils test their code on a virtual robot. It works offline. <a href="https://github.com/vaibhav4046/kodro">Code</a></td></tr>
-<tr><td width="72" align="center"><a href="https://cherry-wine.vercel.app"><img src="art/logos/cherry.png" width="48" alt="Cherry"></a></td><td><a href="https://cherry-wine.vercel.app"><b>Cherry</b></a><br>It changes a goal into a checked plan for coding agents. <a href="https://github.com/vaibhav4046/cherry">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://hardstop-omega.vercel.app"><img src="art/logos/hardstop.svg" width="48" alt="HARDSTOP"></a></td><td><a href="https://hardstop-omega.vercel.app"><b>HARDSTOP</b></a><br>It sets spending limits for AI agents. <a href="https://github.com/vaibhav4046/hardstop">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://lacuna-five.vercel.app/explore"><img src="art/logos/lacuna.svg" width="48" alt="Lacuna"></a></td><td><a href="https://lacuna-five.vercel.app/explore"><b>Lacuna</b></a><br>Agent memory in which each answer shows the source sentence. <a href="https://github.com/vaibhav4046/lacuna">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://reqkeeper.vercel.app"><img src="art/logos/reqkeeper.svg" width="48" alt="ReqKeeper"></a></td><td><a href="https://reqkeeper.vercel.app"><b>ReqKeeper</b></a><br>It pays each invoice only one time. <a href="https://github.com/vaibhav4046/reqkeeper">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://viva-five-murex.vercel.app"><img src="art/logos/viva.svg" width="48" alt="VIVA"></a></td><td><a href="https://viva-five-murex.vercel.app"><b>VIVA</b></a><br>You learn by voice from your own source material. <a href="https://github.com/vaibhav4046/viva">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://vaibhav4046.github.io/kodro/"><img src="art/logos/kodro.svg" width="48" alt="Kodro"></a></td><td><a href="https://vaibhav4046.github.io/kodro/"><b>Kodro</b></a><br>Pupils test their code on a virtual robot. It works offline. <a href="https://github.com/vaibhav4046/kodro">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://cherry-wine.vercel.app"><img src="art/logos/cherry.svg" width="48" alt="Cherry"></a></td><td><a href="https://cherry-wine.vercel.app"><b>Cherry</b></a><br>It changes a goal into a checked plan for coding agents. <a href="https://github.com/vaibhav4046/cherry">Code</a></td></tr>
 </table>
 
 <img src="art/divider.svg" width="100%" alt="">
@@ -44,7 +44,7 @@ This list fills itself from my newest live projects.
 
 <!-- auto:latest:start -->
 <table width="100%">
-<tr><td width="72" align="center"><a href="https://windfall-nine.vercel.app/"><img src="art/auto/bluemoon.svg" width="48" alt="bluemoon"></a></td><td><a href="https://windfall-nine.vercel.app/"><b>bluemoon</b></a> · Rust · 2026-12-18<br>Windows-native voice + screen desktop agent in one Rust executable. <a href="https://github.com/vaibhav4046/bluemoon">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://github.com/vaibhav4046/bluemoon/releases/latest"><img src="art/auto/bluemoon.svg" width="48" alt="bluemoon"></a></td><td><a href="https://github.com/vaibhav4046/bluemoon/releases/latest"><b>bluemoon</b></a> · Rust · 2026-12-18<br>Speak to your Windows PC. <a href="https://github.com/vaibhav4046/bluemoon">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://slopgate-ten.vercel.app/"><img src="art/auto/slopgate.svg" width="48" alt="slopgate"></a></td><td><a href="https://slopgate-ten.vercel.app/"><b>slopgate</b></a> · HTML · 2026-12-03<br>Polira (formerly SlopGate): the accessibility harness for AI coding agents. <a href="https://github.com/vaibhav4046/slopgate">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://clearbill-three.vercel.app/"><img src="art/auto/clearbill.svg" width="48" alt="clearbill"></a></td><td><a href="https://clearbill-three.vercel.app/"><b>clearbill</b></a> · TypeScript · 2026-11-29<br>Zero-PII local-first US Hospital Charity Care (IRS 501(r)) &amp; CMS 2026 Price-Transparency Bill Audit PWA <a href="https://github.com/vaibhav4046/clearbill">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://sounds-right-pip.vercel.app/"><img src="art/auto/sounds-right.svg" width="48" alt="sounds-right"></a></td><td><a href="https://sounds-right-pip.vercel.app/"><b>sounds-right</b></a> · TypeScript · 2026-11-28<br>Be the AI for six minutes. <a href="https://github.com/vaibhav4046/sounds-right">Code</a></td></tr>
@@ -64,24 +64,24 @@ This list fills itself from my newest live projects.
 <!-- auto:oss:start -->
 | Project | Stars | Merged | Pull requests |
 | --- | ---: | ---: | --- |
-| [**argotorg/fe**](https://github.com/argotorg/fe) | 1.7k | 2 | [#2042](https://github.com/argotorg/fe/pull/2042) [#2048](https://github.com/argotorg/fe/pull/2048) |
-| [**jpype-project/jpype**](https://github.com/jpype-project/jpype) | 1.3k | 1 | [#1753](https://github.com/jpype-project/jpype/pull/1753) |
-| [**hydra-db/selfgraph**](https://github.com/hydra-db/selfgraph) | 388 | 3 | [#1640](https://github.com/hydra-db/selfgraph/pull/1640) [#1574](https://github.com/hydra-db/selfgraph/pull/1574) [#172](https://github.com/hydra-db/selfgraph/pull/172) |
-| [**mohitsoni48/TurboLLM**](https://github.com/mohitsoni48/TurboLLM) | 301 | 26 | [#386](https://github.com/mohitsoni48/TurboLLM/pull/386) [#393](https://github.com/mohitsoni48/TurboLLM/pull/393) [#395](https://github.com/mohitsoni48/TurboLLM/pull/395) [#387](https://github.com/mohitsoni48/TurboLLM/pull/387) [#363](https://github.com/mohitsoni48/TurboLLM/pull/363) and [21 more](https://github.com/mohitsoni48/TurboLLM/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046) |
-| [**equinor/ert**](https://github.com/equinor/ert) | 170 | 1 | [#15093](https://github.com/equinor/ert/pull/15093) |
+| <img src="https://github.com/argotorg.png?size=48" width="20" alt=""> [**argotorg/fe**](https://github.com/argotorg/fe) | 1.7k | 2 | [#2042](https://github.com/argotorg/fe/pull/2042) [#2048](https://github.com/argotorg/fe/pull/2048) |
+| <img src="https://github.com/jpype-project.png?size=48" width="20" alt=""> [**jpype-project/jpype**](https://github.com/jpype-project/jpype) | 1.3k | 1 | [#1753](https://github.com/jpype-project/jpype/pull/1753) |
+| <img src="https://github.com/hydra-db.png?size=48" width="20" alt=""> [**hydra-db/selfgraph**](https://github.com/hydra-db/selfgraph) | 388 | 3 | [#1640](https://github.com/hydra-db/selfgraph/pull/1640) [#1574](https://github.com/hydra-db/selfgraph/pull/1574) [#172](https://github.com/hydra-db/selfgraph/pull/172) |
+| <img src="https://github.com/mohitsoni48.png?size=48" width="20" alt=""> [**mohitsoni48/TurboLLM**](https://github.com/mohitsoni48/TurboLLM) | 301 | 26 | [#386](https://github.com/mohitsoni48/TurboLLM/pull/386) [#393](https://github.com/mohitsoni48/TurboLLM/pull/393) [#395](https://github.com/mohitsoni48/TurboLLM/pull/395) [#387](https://github.com/mohitsoni48/TurboLLM/pull/387) [#363](https://github.com/mohitsoni48/TurboLLM/pull/363) and [21 more](https://github.com/mohitsoni48/TurboLLM/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046) |
+| <img src="https://github.com/equinor.png?size=48" width="20" alt=""> [**equinor/ert**](https://github.com/equinor/ert) | 170 | 1 | [#15093](https://github.com/equinor/ert/pull/15093) |
 
 <details>
 <summary>Show 7 more projects</summary>
 
 | Project | Stars | Merged | Pull requests |
 | --- | ---: | ---: | --- |
-| [**CycloneDX/cyclonedx-python-lib**](https://github.com/CycloneDX/cyclonedx-python-lib) | 123 | 1 | [#1081](https://github.com/CycloneDX/cyclonedx-python-lib/pull/1081) |
-| [**Podiom/Podiom**](https://github.com/Podiom/Podiom) | 28 | 3 | [#514](https://github.com/Podiom/Podiom/pull/514) [#515](https://github.com/Podiom/Podiom/pull/515) [#502](https://github.com/Podiom/Podiom/pull/502) |
-| [**kaushikharsh99/skemora**](https://github.com/kaushikharsh99/skemora) | 27 | 1 | [#140](https://github.com/kaushikharsh99/skemora/pull/140) |
-| [**KeeperHub/keeperhub**](https://github.com/KeeperHub/keeperhub) | 26 | 1 | [#2372](https://github.com/KeeperHub/keeperhub/pull/2372) |
-| [**newoxanamerym/GoVex**](https://github.com/newoxanamerym/GoVex) | 15 | 3 | [#196](https://github.com/newoxanamerym/GoVex/pull/196) [#192](https://github.com/newoxanamerym/GoVex/pull/192) [#190](https://github.com/newoxanamerym/GoVex/pull/190) |
-| [**emirhannavdar/AgentMemory**](https://github.com/emirhannavdar/AgentMemory) | 2 | 1 | [#82](https://github.com/emirhannavdar/AgentMemory/pull/82) |
-| [**KeeperHub/cli**](https://github.com/KeeperHub/cli) | 1 | 1 | [#95](https://github.com/KeeperHub/cli/pull/95) |
+| <img src="https://github.com/CycloneDX.png?size=48" width="20" alt=""> [**CycloneDX/cyclonedx-python-lib**](https://github.com/CycloneDX/cyclonedx-python-lib) | 123 | 1 | [#1081](https://github.com/CycloneDX/cyclonedx-python-lib/pull/1081) |
+| <img src="https://github.com/Podiom.png?size=48" width="20" alt=""> [**Podiom/Podiom**](https://github.com/Podiom/Podiom) | 28 | 3 | [#514](https://github.com/Podiom/Podiom/pull/514) [#515](https://github.com/Podiom/Podiom/pull/515) [#502](https://github.com/Podiom/Podiom/pull/502) |
+| <img src="https://github.com/kaushikharsh99.png?size=48" width="20" alt=""> [**kaushikharsh99/skemora**](https://github.com/kaushikharsh99/skemora) | 27 | 1 | [#140](https://github.com/kaushikharsh99/skemora/pull/140) |
+| <img src="https://github.com/KeeperHub.png?size=48" width="20" alt=""> [**KeeperHub/keeperhub**](https://github.com/KeeperHub/keeperhub) | 26 | 1 | [#2372](https://github.com/KeeperHub/keeperhub/pull/2372) |
+| <img src="https://github.com/newoxanamerym.png?size=48" width="20" alt=""> [**newoxanamerym/GoVex**](https://github.com/newoxanamerym/GoVex) | 15 | 3 | [#196](https://github.com/newoxanamerym/GoVex/pull/196) [#192](https://github.com/newoxanamerym/GoVex/pull/192) [#190](https://github.com/newoxanamerym/GoVex/pull/190) |
+| <img src="https://github.com/emirhannavdar.png?size=48" width="20" alt=""> [**emirhannavdar/AgentMemory**](https://github.com/emirhannavdar/AgentMemory) | 2 | 1 | [#82](https://github.com/emirhannavdar/AgentMemory/pull/82) |
+| <img src="https://github.com/KeeperHub.png?size=48" width="20" alt=""> [**KeeperHub/cli**](https://github.com/KeeperHub/cli) | 1 | 1 | [#95](https://github.com/KeeperHub/cli/pull/95) |
 
 </details>
 <!-- auto:oss:end -->
@@ -119,72 +119,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex -4 -4 6
-vertex 4 -4 6
-vertex 4 4 6
+vertex -4 -4 8
+vertex 4 -4 8
+vertex 4 4 8
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex -4 -4 6
-vertex 4 4 6
-vertex -4 4 6
+vertex -4 -4 8
+vertex 4 4 8
+vertex -4 4 8
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex -4 -4 0
 vertex 4 -4 0
-vertex 4 -4 6
+vertex 4 -4 8
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex -4 -4 0
-vertex 4 -4 6
-vertex -4 -4 6
+vertex 4 -4 8
+vertex -4 -4 8
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 4 -4 0
 vertex 4 4 0
-vertex 4 4 6
+vertex 4 4 8
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 4 -4 0
-vertex 4 4 6
-vertex 4 -4 6
+vertex 4 4 8
+vertex 4 -4 8
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 4 4 0
 vertex -4 4 0
-vertex -4 4 6
+vertex -4 4 8
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 4 4 0
-vertex -4 4 6
-vertex 4 4 6
+vertex -4 4 8
+vertex 4 4 8
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex -4 4 0
 vertex -4 -4 0
-vertex -4 -4 6
+vertex -4 -4 8
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex -4 4 0
-vertex -4 -4 6
-vertex -4 4 6
+vertex -4 -4 8
+vertex -4 4 8
 endloop
 endfacet
 facet normal 0 0 -1
@@ -1127,72 +1127,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 27
-vertex 24 16 27
-vertex 24 24 27
+vertex 16 16 26
+vertex 24 16 26
+vertex 24 24 26
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 27
-vertex 24 24 27
-vertex 16 24 27
+vertex 16 16 26
+vertex 24 24 26
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
 vertex 24 16 0
-vertex 24 16 27
+vertex 24 16 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
-vertex 24 16 27
-vertex 16 16 27
+vertex 24 16 26
+vertex 16 16 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
 vertex 24 24 0
-vertex 24 24 27
+vertex 24 24 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
-vertex 24 24 27
-vertex 24 16 27
+vertex 24 24 26
+vertex 24 16 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
 vertex 16 24 0
-vertex 16 24 27
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
-vertex 16 24 27
-vertex 24 24 27
+vertex 16 24 26
+vertex 24 24 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
 vertex 16 16 0
-vertex 16 16 27
+vertex 16 16 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
-vertex 16 16 27
-vertex 16 24 27
+vertex 16 16 26
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 0 -1
@@ -4648,7 +4648,29 @@ endsolid city
 <details>
 <summary>Tools</summary>
 
-**Tools:** TypeScript, Python, SQL, Rust and Go. Agents, MCP, RAG and model tests. OpenAI, Anthropic, Gemini, Groq and local models. React, Next.js, Node.js and FastAPI. PostgreSQL, MongoDB, Redis and vector search. Docker, Vercel, AWS and GCP.
+<p>
+<img src="https://img.shields.io/badge/TypeScript-0b0f14?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" height="24">
+<img src="https://img.shields.io/badge/Python-0b0f14?style=flat-square&logo=python&logoColor=FFD43B" alt="Python" height="24">
+<img src="https://img.shields.io/badge/Rust-0b0f14?style=flat-square&logo=rust&logoColor=F74C00" alt="Rust" height="24">
+<img src="https://img.shields.io/badge/Go-0b0f14?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" height="24">
+<img src="https://img.shields.io/badge/MCP-0b0f14?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP" height="24">
+<img src="https://img.shields.io/badge/Anthropic-0b0f14?style=flat-square&logo=anthropic&logoColor=D97757" alt="Anthropic" height="24">
+<img src="https://img.shields.io/badge/Gemini-0b0f14?style=flat-square&logo=googlegemini&logoColor=8E75B2" alt="Gemini" height="24">
+<img src="https://img.shields.io/badge/Ollama-0b0f14?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" height="24">
+<img src="https://img.shields.io/badge/React-0b0f14?style=flat-square&logo=react&logoColor=61DAFB" alt="React" height="24">
+<img src="https://img.shields.io/badge/Next.js-0b0f14?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" height="24">
+<img src="https://img.shields.io/badge/Node.js-0b0f14?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" height="24">
+<img src="https://img.shields.io/badge/FastAPI-0b0f14?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" height="24">
+<img src="https://img.shields.io/badge/PostgreSQL-0b0f14?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" height="24">
+<img src="https://img.shields.io/badge/MongoDB-0b0f14?style=flat-square&logo=mongodb&logoColor=47A248" alt="MongoDB" height="24">
+<img src="https://img.shields.io/badge/Redis-0b0f14?style=flat-square&logo=redis&logoColor=FF4438" alt="Redis" height="24">
+<img src="https://img.shields.io/badge/Docker-0b0f14?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker" height="24">
+<img src="https://img.shields.io/badge/Vercel-0b0f14?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" height="24">
+<img src="https://img.shields.io/badge/GitHub_Actions-0b0f14?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" height="24">
+<img src="https://img.shields.io/badge/GCP-0b0f14?style=flat-square&logo=googlecloud&logoColor=4285F4" alt="GCP" height="24">
+</p>
+
+Also: SQL, RAG, model tests, OpenAI, Groq, vector search and AWS.
 
 </details>
 
