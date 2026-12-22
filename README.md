@@ -7,7 +7,7 @@
 
 **I vibe code apps. Then I debug them for production.** I experiment with large language models. I finish an MSc in Advanced Data Science and Artificial Intelligence at the University of Liverpool in January 2027. I can start a full-time job in the UK in February 2027, and I need an employer who gives visa sponsorship. I want a job as an **AI Engineer**, a **Forward Deployed Engineer**, or a **Deployment Strategist**.
 
-[Portfolio](https://vaibhavlalwani.vercel.app) · [LinkedIn](https://www.linkedin.com/in/vaibhav-lalwani/) · [Email](mailto:vaibhavlalwani26969@gmail.com)
+[Portfolio](https://vaibhavlalwani.vercel.app) · [LinkedIn](https://www.linkedin.com/in/vaibhav-lalwani/) · [Email](mailto:lalwanivaibhav079@gmail.com)
 
 <img src="art/divider.svg" width="100%" alt="">
 
