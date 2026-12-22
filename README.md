@@ -44,7 +44,7 @@ This list fills itself from my newest live projects.
 
 <!-- auto:latest:start -->
 <table width="100%">
-<tr><td width="72" align="center"><a href="https://windfall-nine.vercel.app/"><img src="art/auto/windfall.svg" width="48" alt="windfall"></a></td><td><a href="https://windfall-nine.vercel.app/"><b>windfall</b></a> · Rust · 2026-12-18<br>Windows-native voice + screen desktop agent in one Rust executable. <a href="https://github.com/vaibhav4046/windfall">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://windfall-nine.vercel.app/"><img src="art/auto/bluemoon.svg" width="48" alt="bluemoon"></a></td><td><a href="https://windfall-nine.vercel.app/"><b>bluemoon</b></a> · Rust · 2026-12-18<br>Windows-native voice + screen desktop agent in one Rust executable. <a href="https://github.com/vaibhav4046/bluemoon">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://slopgate-ten.vercel.app/"><img src="art/auto/slopgate.svg" width="48" alt="slopgate"></a></td><td><a href="https://slopgate-ten.vercel.app/"><b>slopgate</b></a> · HTML · 2026-12-03<br>Polira (formerly SlopGate): the accessibility harness for AI coding agents. <a href="https://github.com/vaibhav4046/slopgate">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://clearbill-three.vercel.app/"><img src="art/auto/clearbill.svg" width="48" alt="clearbill"></a></td><td><a href="https://clearbill-three.vercel.app/"><b>clearbill</b></a> · TypeScript · 2026-11-29<br>Zero-PII local-first US Hospital Charity Care (IRS 501(r)) &amp; CMS 2026 Price-Transparency Bill Audit PWA <a href="https://github.com/vaibhav4046/clearbill">Code</a></td></tr>
 <tr><td width="72" align="center"><a href="https://sounds-right-pip.vercel.app/"><img src="art/auto/sounds-right.svg" width="48" alt="sounds-right"></a></td><td><a href="https://sounds-right-pip.vercel.app/"><b>sounds-right</b></a> · TypeScript · 2026-11-28<br>Be the AI for six minutes. <a href="https://github.com/vaibhav4046/sounds-right">Code</a></td></tr>
@@ -1127,72 +1127,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 26
-vertex 24 16 26
-vertex 24 24 26
+vertex 16 16 27
+vertex 24 16 27
+vertex 24 24 27
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 26
-vertex 24 24 26
-vertex 16 24 26
+vertex 16 16 27
+vertex 24 24 27
+vertex 16 24 27
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
 vertex 24 16 0
-vertex 24 16 26
+vertex 24 16 27
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
-vertex 24 16 26
-vertex 16 16 26
+vertex 24 16 27
+vertex 16 16 27
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
 vertex 24 24 0
-vertex 24 24 26
+vertex 24 24 27
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
-vertex 24 24 26
-vertex 24 16 26
+vertex 24 24 27
+vertex 24 16 27
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
 vertex 16 24 0
-vertex 16 24 26
+vertex 16 24 27
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
-vertex 16 24 26
-vertex 24 24 26
+vertex 16 24 27
+vertex 24 24 27
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
 vertex 16 16 0
-vertex 16 16 26
+vertex 16 16 27
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
-vertex 16 16 26
-vertex 16 24 26
+vertex 16 16 27
+vertex 16 24 27
 endloop
 endfacet
 facet normal 0 0 -1
