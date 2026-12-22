@@ -1,6 +1,6 @@
 // New projects, found automatically: every public repo of mine that has a live site.
 // Each one gets a logo tile: the site's own icon, or a drawn monogram when it has none.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { logoTile } from './art.mjs'
 
 const DIR = new URL('../art/auto/', import.meta.url)
@@ -70,6 +70,9 @@ async function logo(name, site) {
   if (svg !== old) writeFileSync(file, svg)
 }
 
+// a hand-made logo in art/logos/ always wins over the fetched or drawn one
+const ownLogo = (name) => existsSync(new URL(`../art/logos/${name}.svg`, import.meta.url))
+
 export async function newProjects(repos, readme, user, { save = true } = {}) {
   const shown = featured(readme)
   const picked = repos
@@ -89,7 +92,7 @@ export async function newProjects(repos, readme, user, { save = true } = {}) {
       if (icon) seen.add(icon)
     }
   }
-  const rows = picked.map((r) => `<tr><td width="72" align="center"><a href="${esc(siteOf(r.homepage))}"><img src="art/auto/${r.name}.svg" width="48" alt="${r.name}"></a></td><td><a href="${esc(siteOf(r.homepage))}"><b>${r.name}</b></a> · ${esc(r.language || 'Code')} · ${r.created_at.slice(0, 10)}<br>${esc(summary(r.name, r.description))} <a href="${r.html_url}">Code</a></td></tr>`)
+  const rows = picked.map((r) => `<tr><td width="72" align="center"><a href="${esc(siteOf(r.homepage))}"><img src="art/${ownLogo(r.name) ? 'logos' : 'auto'}/${r.name}.svg" width="48" alt="${r.name}"></a></td><td><a href="${esc(siteOf(r.homepage))}"><b>${r.name}</b></a> · ${esc(r.language || 'Code')} · ${r.created_at.slice(0, 10)}<br>${esc(summary(r.name, r.description))} <a href="${r.html_url}">Code</a></td></tr>`)
   return `<table width="100%">\n${rows.join('\n')}\n</table>`
 }
 
