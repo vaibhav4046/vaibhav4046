@@ -38,6 +38,23 @@ Also: Winner (one of ten), Hack into HydraDB Docs. Top 10, HydraDB Security Hack
 
 <img src="art/divider.svg" width="100%" alt="">
 
+## New projects
+
+This list fills itself from my newest live projects.
+
+<!-- auto:latest:start -->
+<table width="100%">
+<tr><td width="72" align="center"><a href="https://windfall-nine.vercel.app/"><img src="art/auto/windfall.svg" width="48" alt="windfall"></a></td><td><a href="https://windfall-nine.vercel.app/"><b>windfall</b></a> · Rust · 2026-12-18<br>Windows-native voice + screen desktop agent in one Rust executable. <a href="https://github.com/vaibhav4046/windfall">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://slopgate-ten.vercel.app/"><img src="art/auto/slopgate.svg" width="48" alt="slopgate"></a></td><td><a href="https://slopgate-ten.vercel.app/"><b>slopgate</b></a> · HTML · 2026-12-03<br>Polira (formerly SlopGate): the accessibility harness for AI coding agents. <a href="https://github.com/vaibhav4046/slopgate">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://clearbill-three.vercel.app/"><img src="art/auto/clearbill.svg" width="48" alt="clearbill"></a></td><td><a href="https://clearbill-three.vercel.app/"><b>clearbill</b></a> · TypeScript · 2026-11-29<br>Zero-PII local-first US Hospital Charity Care (IRS 501(r)) &amp; CMS 2026 Price-Transparency Bill Audit PWA <a href="https://github.com/vaibhav4046/clearbill">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://sounds-right-pip.vercel.app/"><img src="art/auto/sounds-right.svg" width="48" alt="sounds-right"></a></td><td><a href="https://sounds-right-pip.vercel.app/"><b>sounds-right</b></a> · TypeScript · 2026-11-28<br>Be the AI for six minutes. <a href="https://github.com/vaibhav4046/sounds-right">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://castle-remembers.vercel.app/"><img src="art/auto/castle-remembers.svg" width="48" alt="castle-remembers"></a></td><td><a href="https://castle-remembers.vercel.app/"><b>castle-remembers</b></a> · JavaScript · 2026-11-17<br>The Castle That Remembers: an explorable hand-painted 3D castle where keepsakes hold your memories. <a href="https://github.com/vaibhav4046/castle-remembers">Code</a></td></tr>
+<tr><td width="72" align="center"><a href="https://scamscreen-sigma.vercel.app/"><img src="art/auto/scamscreen.svg" width="48" alt="scamscreen"></a></td><td><a href="https://scamscreen-sigma.vercel.app/"><b>scamscreen</b></a> · JavaScript · 2026-11-15<br>Paste a suspicious text, email or DM - get plain-English red flags and what to do next. <a href="https://github.com/vaibhav4046/scamscreen">Code</a></td></tr>
+</table>
+<!-- auto:latest:end -->
+
+<img src="art/divider.svg" width="100%" alt="">
+
 ## Open source
 
 <!-- auto:summary:start -->
@@ -1110,72 +1127,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 27
-vertex 24 16 27
-vertex 24 24 27
+vertex 16 16 26
+vertex 24 16 26
+vertex 24 24 26
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 16 16 27
-vertex 24 24 27
-vertex 16 24 27
+vertex 16 16 26
+vertex 24 24 26
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
 vertex 24 16 0
-vertex 24 16 27
+vertex 24 16 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 16 16 0
-vertex 24 16 27
-vertex 16 16 27
+vertex 24 16 26
+vertex 16 16 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
 vertex 24 24 0
-vertex 24 24 27
+vertex 24 24 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 24 16 0
-vertex 24 24 27
-vertex 24 16 27
+vertex 24 24 26
+vertex 24 16 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
 vertex 16 24 0
-vertex 16 24 27
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 24 24 0
-vertex 16 24 27
-vertex 24 24 27
+vertex 16 24 26
+vertex 24 24 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
 vertex 16 16 0
-vertex 16 16 27
+vertex 16 16 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 16 24 0
-vertex 16 16 27
-vertex 16 24 27
+vertex 16 16 26
+vertex 16 24 26
 endloop
 endfacet
 facet normal 0 0 -1
@@ -4629,20 +4646,10 @@ endsolid city
 </details>
 
 <details>
-<summary>Tools and new projects</summary>
+<summary>Tools</summary>
 
 **Tools:** TypeScript, Python, SQL, Rust and Go. Agents, MCP, RAG and model tests. OpenAI, Anthropic, Gemini, Groq and local models. React, Next.js, Node.js and FastAPI. PostgreSQL, MongoDB, Redis and vector search. Docker, Vercel, AWS and GCP.
 
-<!-- auto:latest:start -->
-| Project | Language | Start date | Source |
-| --- | --- | --- | --- |
-| [**windfall**](https://windfall-nine.vercel.app) | Rust | 2026-12-18 | [Code](https://github.com/vaibhav4046/windfall) |
-| [**provenant**](https://github.com/vaibhav4046/provenant) | Python | 2026-12-14 | [Code](https://github.com/vaibhav4046/provenant) |
-| [**campaign-budget-agent**](https://github.com/vaibhav4046/campaign-budget-agent) | Python | 2026-12-13 | [Code](https://github.com/vaibhav4046/campaign-budget-agent) |
-| [**takt**](https://github.com/vaibhav4046/takt) | TypeScript | 2026-12-09 | [Code](https://github.com/vaibhav4046/takt) |
-| [**claimscope**](https://github.com/vaibhav4046/claimscope) | TypeScript | 2026-12-05 | [Code](https://github.com/vaibhav4046/claimscope) |
-<!-- auto:latest:end -->
-
 </details>
 
-<sub>The numbers, the 3D city and the lists update every 6 hours.</sub>
+<sub>New projects, numbers and the 3D city update automatically. A check starts every 5 minutes, and GitHub can delay it.</sub>

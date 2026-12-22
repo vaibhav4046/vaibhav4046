@@ -221,6 +221,26 @@ export function divider() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Divider">\n${art}\n</svg>\n`
 }
 
+/* ---------- logo tile for an automatically listed project ---------- */
+export function logoTile(name, icon) {
+  let mark
+  if (icon) {
+    mark = `<filter id="ink"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.2" intercept=".06"/><feFuncG type="linear" slope="1.2" intercept=".06"/><feFuncB type="linear" slope="1.2" intercept=".06"/></feComponentTransfer></filter><image x="24" y="24" width="112" height="112" filter="url(#ink)" href="${icon}"/>`
+  } else {
+    // no icon anywhere: draw the first letter inside a small network grown from the name
+    const seed = [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7)
+    const nodes = Array.from({ length: 7 }, (_, i) => {
+      const a = (i / 7) * Math.PI * 2 + hash(seed, i)
+      const r = 48 + hash(seed, i + 20) * 20
+      return [r1(80 + Math.cos(a) * r), r1(80 + Math.sin(a) * r)]
+    })
+    const links = nodes.map((p, i) => `M${p.join(' ')}L${nodes[(i + 1) % 7].join(' ')}${hash(seed, i + 40) < 0.45 ? `M${p.join(' ')}L${nodes[(i + 3) % 7].join(' ')}` : ''}`).join('')
+    const [width, d] = FONT.r[name[0].toUpperCase()] ?? FONT.r.A
+    mark = `<path d="${links}" stroke="#9a9a9a" stroke-width="2" fill="none"/>${nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('')}<path d="${d}" fill="#fff" transform="translate(${r1(80 - width * 0.03)} 101) scale(.06)"/>`
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" rx="30" fill="#0a0a0a"/>${mark}</svg>\n`
+}
+
 export const allArt = (data) => ({
   'divider.svg': divider(),
   'hero.svg': hero(false), 'hero-narrow.svg': hero(true),

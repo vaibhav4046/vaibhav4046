@@ -4,13 +4,14 @@ name: Update profile
 # and the graphics in art/ from live GitHub data and commits only when something changed.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/5 * * * *" # the shortest interval GitHub allows; it can run late
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "scripts/update-profile.mjs"
       - "scripts/art.mjs"
+      - "scripts/projects.mjs"
       - "scripts/glyphs.json"
       - ".github/workflows/profile.yml"
 
@@ -43,4 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh profile from GitHub data"
+          git pull --rebase
           git push

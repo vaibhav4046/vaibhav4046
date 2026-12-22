@@ -4,18 +4,19 @@
 //
 // Usage: GITHUB_TOKEN=... node scripts/update-profile.mjs [--check]
 //   --check  print the README to stdout instead of writing any file
-// Opt a repo out of "Latest work" with the topic `profile-hide`.
+// A new public repo with a live site appears under "New projects" on its own.
+// Opt a repo out with the topic `profile-hide`.
 // Generated text follows Simplified Technical English (ASD-STE100) sentence rules.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { allArt, model, selfCheck as artCheck } from './art.mjs'
+import { newProjects, selfCheck as projectsCheck } from './projects.mjs'
 
 const USER = process.env.PROFILE_USER || 'vaibhav4046'
 const TOKEN = process.env.GITHUB_TOKEN
 const README = new URL('../README.md', import.meta.url)
 const ART = new URL('../art/', import.meta.url)
-const LATEST_COUNT = 5
 const PRS_PER_REPO = 5
 const REPOS_SHOWN = 5
 
@@ -131,21 +132,9 @@ async function upstream() {
   }
 }
 
-async function latest() {
-  const repos = await gh(`/users/${USER}/repos?type=owner&sort=created&direction=desc&per_page=100`)
-  const picked = repos
-    .filter((r) => !r.fork && !r.archived && !r.private && r.name !== USER && r.description && r.name.length > 2)
-    .filter((r) => !(r.topics || []).includes('profile-hide'))
-    .slice(0, LATEST_COUNT)
-  const rows = picked.map((r) => {
-    const url = r.homepage ? (r.homepage.startsWith('http') ? r.homepage : `https://${r.homepage}`) : r.html_url
-    return `| [**${r.name}**](${url}) | ${r.language || 'Not set'} | ${r.created_at.slice(0, 10)} | [Code](${r.html_url}) |`
-  })
-  return ['| Project | Language | Start date | Source |', '| --- | --- | --- | --- |', ...rows].join('\n')
-}
-
-export async function build(readme) {
-  const [oss, recent, calendar] = await Promise.all([upstream(), latest(), contributions()])
+export async function build(readme, { save = true } = {}) {
+  const repos = gh(`/users/${USER}/repos?type=owner&sort=created&direction=desc&per_page=100`)
+  const [oss, recent, calendar] = await Promise.all([upstream(), repos.then((all) => newProjects(all, readme, USER, { save })), contributions()])
   let out = readme
   out = replaceBlock(
     out,
@@ -170,8 +159,9 @@ function selfCheck() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   selfCheck()
   artCheck()
+  projectsCheck()
   const before = readFileSync(README, 'utf8')
-  const { readme, art } = await build(before)
+  const { readme, art } = await build(before, { save: !process.argv.includes('--check') })
   if (process.argv.includes('--check')) process.stdout.write(readme)
   else {
     writeFileSync(README, readme)
