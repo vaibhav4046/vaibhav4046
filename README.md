@@ -120,72 +120,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex -4 -4 24
-vertex 4 -4 24
-vertex 4 4 24
+vertex -4 -4 26
+vertex 4 -4 26
+vertex 4 4 26
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex -4 -4 24
-vertex 4 4 24
-vertex -4 4 24
+vertex -4 -4 26
+vertex 4 4 26
+vertex -4 4 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex -4 -4 0
 vertex 4 -4 0
-vertex 4 -4 24
+vertex 4 -4 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex -4 -4 0
-vertex 4 -4 24
-vertex -4 -4 24
+vertex 4 -4 26
+vertex -4 -4 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 4 -4 0
 vertex 4 4 0
-vertex 4 4 24
+vertex 4 4 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 4 -4 0
-vertex 4 4 24
-vertex 4 -4 24
+vertex 4 4 26
+vertex 4 -4 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 4 4 0
 vertex -4 4 0
-vertex -4 4 24
+vertex -4 4 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 4 4 0
-vertex -4 4 24
-vertex 4 4 24
+vertex -4 4 26
+vertex 4 4 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex -4 4 0
 vertex -4 -4 0
-vertex -4 -4 24
+vertex -4 -4 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex -4 4 0
-vertex -4 -4 24
-vertex -4 4 24
+vertex -4 -4 26
+vertex -4 4 26
 endloop
 endfacet
 facet normal 0 0 -1
