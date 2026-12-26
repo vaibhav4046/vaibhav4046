@@ -109,7 +109,7 @@ Open a project to play it.
 | **QueueProof** | HydraDB × Connectors Hackathon | [code](https://github.com/vaibhav4046/queueproof) · [live](https://queueproof.vercel.app) |
 | **HydraSentry** | HydraDB Build Blitz | [code](https://github.com/vaibhav4046/hydrasentry) |
 
-Also: winner (one of ten), Hack into HydraDB Docs; top 10, HydraDB Security Hackathon; finalist, Wikithon.
+Also: winner (one of ten), Hack into HydraDB Docs; top 3 of 20+, HydraDB Security Hackathon; finalist, Wikithon.
 
 ## Tools I use
 
