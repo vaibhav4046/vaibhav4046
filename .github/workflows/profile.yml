@@ -2,19 +2,9 @@ name: Update profile
 
 # Rebuilds the auto sections of README.md (merged upstream PRs, latest work)
 # and the graphics in art/ from live GitHub data and commits only when something changed.
+# The README is written by hand now; this job runs only when started by hand.
 on:
-  schedule:
-    - cron: "*/5 * * * *" # the shortest interval GitHub allows; it can run late
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/update-profile.mjs"
-      - "scripts/art.mjs"
-      - "scripts/projects.mjs"
-      - "scripts/glyphs.json"
-      - ".github/workflows/profile.yml"
-
 permissions:
   contents: write
 

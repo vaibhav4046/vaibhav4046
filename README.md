@@ -26,7 +26,7 @@ Model serving, agents that ask a person before risky actions, search that cites 
 |---|---|---|
 | [**Apex**](https://github.com/vaibhav4046/mipmoe) | Runs a 30B mixture-of-experts model and a coding agent on a 6 GB laptop GPU | [![CI](https://github.com/vaibhav4046/mipmoe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/mipmoe/actions) 2,900+ tests |
 | [**Claimscope**](https://github.com/vaibhav4046/claimscope) | Investigates UK motor insurance claims with real public road collision data and checked citations | [![CI](https://github.com/vaibhav4046/claimscope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/claimscope/actions) 2,100+ tests |
-| [**ReqKeeper**](https://github.com/vaibhav4046/reqkeeper) | An agent proposes a payment and a person approves it before it is sent to a test network | [![CI](https://github.com/vaibhav4046/reqkeeper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/reqkeeper/actions) |
+| [**ReqKeeper**](https://github.com/vaibhav4046/reqkeeper) | An agent proposes a payment and a person approves it before it is sent to a test network | 739 tests · [live](https://reqkeeper.vercel.app) |
 | [**Polira**](https://github.com/vaibhav4046/slopgate) | MCP server that finds accessibility failures in pages that coding agents write | [![tests](https://github.com/vaibhav4046/slopgate/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/slopgate/actions) 3,900+ tests · [live](https://slopgate-ten.vercel.app) |
 | [**Stay**](https://github.com/vaibhav4046/stay) | Voice companion for adults with ADHD that gives one small first step | Hackathon winner · [live](https://stay-two-swart.vercel.app/app/today) |
 
