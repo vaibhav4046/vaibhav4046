@@ -12,7 +12,7 @@ Model serving, agents that ask a person before risky actions, search that cites 
 
 **Liverpool, UK.** MSc Advanced Data Science and AI, University of Liverpool, finishing January 2027. Full time from February 2027.
 
-**Visa:** UK Student visa, valid to 31 May 2027. I need Skilled Worker sponsorship. The employer pays no Immigration Skills Charge when I switch.
+**Visa:** UK Student visa, valid to 31 May 2027. I need Skilled Worker sponsorship. The employer pays no Immigration Skills Charge when I switch inside the UK.
 
 **Roles:** AI Engineer, Machine Learning Engineer, Data Scientist, Forward Deployed Engineer.
 
@@ -25,7 +25,7 @@ Model serving, agents that ask a person before risky actions, search that cites 
 | Project | What it does | Evidence |
 |---|---|---|
 | [**Apex**](https://github.com/vaibhav4046/mipmoe) | Runs a 30B mixture-of-experts model and a coding agent on a 6 GB laptop GPU | [![CI](https://github.com/vaibhav4046/mipmoe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/mipmoe/actions) 2,900+ tests |
-| [**Claimscope**](https://github.com/vaibhav4046/claimscope) | Investigates UK motor insurance claims with real public road collision data and checked citations | [![CI](https://github.com/vaibhav4046/claimscope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/claimscope/actions) 2,100+ tests |
+| [**Claimscope**](https://github.com/vaibhav4046/claimscope) | Investigates simulated UK motor insurance claims, using real public road collision data, with checked citations | [![CI](https://github.com/vaibhav4046/claimscope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/claimscope/actions) 2,100+ tests |
 | [**ReqKeeper**](https://github.com/vaibhav4046/reqkeeper) | An agent proposes a payment and a person approves it before it is sent to a test network | 739 tests · [live](https://reqkeeper.vercel.app) |
 | [**Polira**](https://github.com/vaibhav4046/slopgate) | MCP server that finds accessibility failures in pages that coding agents write | [![tests](https://github.com/vaibhav4046/slopgate/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/vaibhav4046/slopgate/actions) 3,900+ tests · [live](https://slopgate-ten.vercel.app) |
 | [**Stay**](https://github.com/vaibhav4046/stay) | Voice companion for adults with ADHD that gives one small first step | Hackathon winner · [live](https://stay-two-swart.vercel.app/app/today) |
@@ -49,15 +49,6 @@ Open a project to play it.
 <img src="art/demo/claimscope.gif" width="100%" alt="Recording: the claim queue, one case file, the investigation steps and the report.">
 
 [Code](https://github.com/vaibhav4046/claimscope) · [Live](https://claimscope-eta.vercel.app)
-
-</details>
-
-<details>
-<summary><b>ReqKeeper</b>: approval, checks and dispatch on a test network</summary>
-<br>
-<img src="art/demo/reqkeeper.gif" width="100%" alt="Recording: approval gate, calldata gate, dispatch and reconcile steps turn green.">
-
-[Code](https://github.com/vaibhav4046/reqkeeper) · [Live](https://reqkeeper.vercel.app)
 
 </details>
 
