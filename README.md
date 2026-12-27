@@ -6,7 +6,7 @@
 </picture>
 </a>
 
-## I build LLM agents and retrieval systems, and I measure them
+## I build LLM agents and retrieval systems, and measure.
 
 Model serving, agents that ask a person before risky actions, search that cites its sources, and evals that catch failures.
 
