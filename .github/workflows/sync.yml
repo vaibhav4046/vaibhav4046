@@ -1,0 +1,36 @@
+# The profile page is built in vaibhav4046/vaibhav-portfolio from the same files as the website (its profile/ folder).
+# This job copies the latest version here, so the two never disagree. Change the text there, not here.
+name: sync from portfolio
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the generated profile
+        run: |
+          git clone -q --depth 1 https://github.com/vaibhav4046/vaibhav-portfolio "$RUNNER_TEMP/portfolio"
+          src="$RUNNER_TEMP/portfolio/profile"
+          if [ ! -s "$src/README.md" ]; then echo "::error::The portfolio has no profile/README.md"; exit 1; fi
+          cp "$src/README.md" README.md
+          rm -rf art/site
+          mkdir -p art
+          cp -r "$src/art/site" art/site
+      - name: Commit if changed
+        run: |
+          git add -A README.md art/site
+          if git diff --cached --quiet; then echo "already current"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync profile from the portfolio"
+          git pull --rebase
+          git push
